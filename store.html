@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#f9f9f9",
+              "secondary-fixed-dim": "#5dd4ff",
+              "on-primary-fixed-variant": "#622599",
+              "secondary": "#006782",
+              "on-primary-fixed": "#2c0050",
+              "inverse-surface": "#2f3131",
+              "inverse-primary": "#ddb7ff",
+              "tertiary": "#283500",
+              "on-primary-container": "#d1a0ff",
+              "outline": "#7d7483",
+              "background": "#f9f9f9",
+              "on-tertiary-fixed-variant": "#3b4d00",
+              "surface-dim": "#dadada",
+              "on-surface-variant": "#4c4451",
+              "surface-variant": "#e2e2e2",
+              "surface-container-high": "#e8e8e8",
+              "surface-bright": "#f9f9f9",
+              "primary-fixed-dim": "#ddb7ff",
+              "on-secondary-container": "#00566d",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#baeaff",
+              "on-secondary-fixed-variant": "#004d62",
+              "on-background": "#1a1c1c",
+              "outline-variant": "#cec3d3",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#eeeeee",
+              "on-secondary-fixed": "#001f29",
+              "surface-container-highest": "#e2e2e2",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "tertiary-fixed-dim": "#aed444",
+              "surface-container-low": "#f3f3f3",
+              "secondary-container": "#3dd0ff",
+              "on-surface": "#1a1c1c",
+              "on-tertiary-container": "#9dc233",
+              "on-error": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "primary-container": "#622599",
+              "primary-fixed": "#f0dbff",
+              "on-tertiary-fixed": "#161f00",
+              "on-primary": "#ffffff",
+              "tertiary-container": "#3b4d00",
+              "surface-tint": "#7b41b3",
+              "tertiary-fixed": "#caf15e",
+              "primary": "#490080",
+              "inverse-on-surface": "#f1f1f1"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .adventure-gradient {
+            background: linear-gradient(135deg, #490080 0%, #622599 100%);
+        }
+        .glass-nav {
+            background: rgba(249, 249, 249, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+<!-- TopAppBar Shell -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[#f9f9f9] shadow-[0_20px_40px_rgba(76,68,81,0.06)]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto font-['Plus_Jakarta_Sans'] tracking-tight">
+<!-- Brand -->
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold text-[#622599] dark:text-[#a855f7]">Scout Store</span>
+<!-- Desktop Navigation Links -->
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-[#622599] dark:text-[#a855f7] font-bold border-b-2 border-[#622599] dark:border-[#a855f7] pb-1" href="#">Shop</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#622599] transition-colors duration-200" href="#">Collections</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#622599] transition-colors duration-200" href="#">Impact</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#622599] transition-colors duration-200" href="#">About</a>
+</div>
+</div>
+<!-- Trailing Icons & Actions -->
+<div class="flex items-center gap-4">
+<!-- Search Bar Placeholder (Simplified for Nav) -->
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full mr-4">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<span class="text-xs text-outline font-label">Search store...</span>
+</div>
+<!-- Language Switcher -->
+<div class="group relative">
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+<span class="text-xs font-bold uppercase">AR</span>
+</button>
+<div class="absolute left-0 mt-2 w-48 bg-white shadow-xl rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60] py-2">
+<a class="block px-4 py-2 hover:bg-surface-container-low text-sm font-medium" href="#">العربية (Arabic)</a>
+<a class="block px-4 py-2 hover:bg-surface-container-low text-sm" href="#">English</a>
+<a class="block px-4 py-2 hover:bg-surface-container-low text-sm" href="#">Français</a>
+<a class="block px-4 py-2 hover:bg-surface-container-low text-sm" href="#">Español</a>
+</div>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section: The Adventure Path -->
+<section class="max-w-7xl mx-auto px-6 py-8">
+<div class="relative overflow-hidden rounded-3xl adventure-gradient min-h-[500px] flex items-center">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-secondary-container rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-tertiary-fixed rounded-full blur-[100px]"></div>
+</div>
+<div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 px-12 items-center">
+<div class="space-y-6 text-white">
+<span class="inline-block px-4 py-1.5 bg-tertiary-fixed text-on-tertiary-fixed font-bold text-xs rounded-full tracking-wider uppercase">New Collection 2024</span>
+<h1 class="text-5xl lg:text-7xl font-headline font-extrabold tracking-tight leading-tight">World Scouting Collection</h1>
+<p class="text-lg text-primary-fixed leading-relaxed max-w-md">Gear up for the next journey. Official apparel designed for impact, community, and the spirit of global adventure.</p>
+<div class="pt-4">
+<button class="px-8 py-4 bg-tertiary-fixed text-on-tertiary-fixed font-bold rounded-xl shadow-lg hover:scale-105 active:opacity-80 transition-all duration-300">Shop Now</button>
+</div>
+</div>
+<div class="relative flex justify-center">
+<div class="relative group">
+<img class="w-full max-w-md object-cover rounded-2xl shadow-2xl transform lg:rotate-3 group-hover:rotate-0 transition-transform duration-500" data-alt="Official purple scout hoodie and t-shirt apparel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbOFzN8uP1aMUcsyKBsA8S4eQSR65aszaRlz5fW15iWcNdnmdVfq50CBC-lJuseITVWD31M6FkxauEEMCSH_tYELjEXTZAvQeaes_XjgXqfjRolS7aImvQk9qBSHRbkeXm8kbrevKq8Y-22EH7rWYjmi6HzMQczuotVP7-CmdegbBxojiEaZGD2AdmxuaYrqWWtmgGFM1eHr1fhD_5Lkv3W16FFOU6-5AlblUGWpTrAIU5vNRkpY-LQcOLW3tdB9hxwSnEeQ_JZYE"/>
+<div class="absolute -bottom-6 -right-6 bg-surface-container-lowest p-6 rounded-2xl shadow-xl hidden md:block">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">eco</span>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-bold">Sustainability</p>
+<p class="text-sm font-headline font-bold">100% Organic Cotton</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Categories: Organic Chips -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+<h2 class="text-2xl font-headline font-extrabold mb-8 text-on-surface-variant">Explore by Category</h2>
+<div class="flex flex-wrap gap-4">
+<button class="px-6 py-3 bg-tertiary-fixed text-on-tertiary-fixed font-bold rounded-full shadow-sm hover:shadow-md transition-all">New Arrivals</button>
+<button class="px-6 py-3 bg-surface-container-low text-on-surface hover:bg-surface-container-highest font-medium rounded-full transition-all">Scout Kids</button>
+<button class="px-6 py-3 bg-surface-container-low text-on-surface hover:bg-surface-container-highest font-medium rounded-full transition-all">Volunteers</button>
+<button class="px-6 py-3 bg-surface-container-low text-on-surface hover:bg-surface-container-highest font-medium rounded-full transition-all">Badges &amp; Awards</button>
+<button class="px-6 py-3 bg-surface-container-low text-on-surface hover:bg-surface-container-highest font-medium rounded-full transition-all">Personalized Gear</button>
+<button class="px-6 py-3 bg-surface-container-low text-on-surface hover:bg-surface-container-highest font-medium rounded-full transition-all">Outdoor Essentials</button>
+</div>
+</section>
+<!-- Featured Products: The Bento Grid -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-3xl font-headline font-extrabold">Featured Gear</h2>
+<p class="text-on-surface-variant mt-2">Equipping the next generation of global citizens.</p>
+</div>
+<a class="text-primary font-bold flex items-center gap-2 group" href="#">
+                    View All Products
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-[-4px]">arrow_back</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Product Card 1 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low rounded-2xl overflow-hidden mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="World Scout Embroidered Hoodie in deep purple" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbAY9A3nXFeTDIvR0xMgJIINv6v5PqR60HY6OC4a8tZXZrhA-wn6B6YDWEBWGoKv9PGa2tl9c2eozGwKcYd1ANl1WpafFIguJWaCU1QaHCv9ULTqu0d3v1CcKIF_bNG5G1xYbZZJ-f8o8aXewv_rqviEWMJKGJLAQ6ArIvhKOlJHCAszJymd8o5fEa9UjGoFvCWOwh-jMvQ1uuVAhUmgH4dWc3NGpKT6U-konYXZCZhLLm--uPCJb9qo90go48Vk5HKULyOchvgf4"/>
+<div class="absolute top-4 right-4">
+<span class="bg-surface-container-lowest px-3 py-1 rounded-full text-xs font-bold shadow-sm">Bestseller</span>
+</div>
+<button class="absolute bottom-4 left-4 right-4 bg-primary text-white py-3 rounded-xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 font-bold">Add to Cart</button>
+</div>
+<h3 class="font-headline font-bold text-lg mb-1">Legacy Purple Hoodie</h3>
+<p class="text-on-surface-variant text-sm mb-2">Heritage Collection</p>
+<p class="text-primary font-extrabold">$45.00</p>
+</div>
+<!-- Product Card 2 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low rounded-2xl overflow-hidden mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Organic Cotton Scout T-shirt with world logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAKLC8mvSSTOXQfKULRYdUY832ZTFZJeZrXxGabKQrXfasZpPXFJp3CZtZKFMSPde0R5l5yIzoUCeayvbDiGTR3z-kRwUyQXla7JW5DnUnRZ7VuypsqNlBl9281DlRzR5nN7J4Vfby4Qd5PS78iA8GaXC4ny2h7nUDDyY4GtrxLqlTJwRIiFuIJwHPEV3Fz8c2Xk5vqbhUpnh0RI7uw6S2TROc4IeHBHwFvZik9t56bCp_eUr_VLjyzk34MPd6gh7talPYISMi4p4"/>
+<button class="absolute bottom-4 left-4 right-4 bg-primary text-white py-3 rounded-xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 font-bold">Add to Cart</button>
+</div>
+<h3 class="font-headline font-bold text-lg mb-1">Global Impact Tee</h3>
+<p class="text-on-surface-variant text-sm mb-2">Sustainable Series</p>
+<p class="text-primary font-extrabold">$28.00</p>
+</div>
+<!-- Product Card 3 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low rounded-2xl overflow-hidden mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Official Scouting Badge Collection presentation box" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw6RUs7WUZW-37fXf7zf-ML5XsbyQZEBB4qTmrRaBWNMds1-a5_CmqsibvqMCuqr_E96Hp11u05Lw08jr1XlVpFtjd0pS0uUL0IDLrfPZmpmNaYXmtVyzM5C07PWoQuNUdcWzxwkkYoJVVe-G_O5QbFs8_TU_0FzESwiNFLp7eZoq8ulDxD73QtV4d_2skHs9PN7tuF7-zWffPtcBBWekUkQqzCfl8-hHY83vsDFhl2-ZmQhbech32keh0V1YQZU9cwEsOeJryKOE"/>
+<div class="absolute top-4 right-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold shadow-sm">Featured</span>
+</div>
+<button class="absolute bottom-4 left-4 right-4 bg-primary text-white py-3 rounded-xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 font-bold">Add to Cart</button>
+</div>
+<h3 class="font-headline font-bold text-lg mb-1">Collector's Badge Set</h3>
+<p class="text-on-surface-variant text-sm mb-2">Limited Edition</p>
+<p class="text-primary font-extrabold">$15.00</p>
+</div>
+<!-- Product Card 4 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container-low rounded-2xl overflow-hidden mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Recycled canvas scout backpack for outdoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRc_4lLd_f6cjeM3278Pvk2z37RU7rANz4hvB5mNLNqiL7jt6qbe5XKx0OA3PxhvOI3fPMB31CtoECfs_WLm4D9MQMG2OdQQBRRITqL3SGbczzgc9WCx6tjPD0aGs4-imzMO2N9aob3XuaMk1YZDR1I4IlPx8NmTOej74F--v9y1sBgC4geZpryjntd8DOk1urPo4mBzCNeUO29Rjcz2X4rWp4BjD69f0JcvaYo3x3fvn-KXFPA_JXoy9n2lBsHJe2iTCR6NmcJ1w"/>
+<button class="absolute bottom-4 left-4 right-4 bg-primary text-white py-3 rounded-xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 font-bold">Add to Cart</button>
+</div>
+<h3 class="font-headline font-bold text-lg mb-1">Trailblazer Backpack</h3>
+<p class="text-on-surface-variant text-sm mb-2">Adventure Gear</p>
+<p class="text-primary font-extrabold">$62.00</p>
+</div>
+</div>
+</section>
+<!-- Clearance Sale CTA: Atmospheric Tonal Shift -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+<div class="bg-surface-container rounded-[2.5rem] p-12 lg:p-20 relative overflow-hidden">
+<div class="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto">
+<span class="text-error font-black tracking-widest uppercase mb-4">Final Call</span>
+<h2 class="text-4xl lg:text-6xl font-headline font-extrabold text-on-surface mb-6">Spring Clearance Sale</h2>
+<p class="text-lg text-on-surface-variant mb-10">Up to 40% off on last season's favorites. Help us make room for the summer expedition gear while supporting global scouting projects.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="px-10 py-4 bg-primary text-white font-bold rounded-2xl shadow-xl hover:bg-primary-container transition-all">Shop the Sale</button>
+<button class="px-10 py-4 bg-white text-primary border border-outline-variant font-bold rounded-2xl hover:bg-surface-container-low transition-all">Learn About Our Impact</button>
+</div>
+</div>
+<!-- Abstract Decorative Elements -->
+<div class="absolute -top-10 -right-10 w-64 h-64 border-[40px] border-tertiary-fixed opacity-10 rounded-full"></div>
+<div class="absolute -bottom-10 -left-10 w-96 h-96 bg-primary-fixed opacity-20 rounded-full blur-3xl"></div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-[#622599] dark:bg-slate-950 w-full mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-8 py-12 max-w-7xl mx-auto font-['Inter'] text-sm text-white">
+<div class="space-y-6">
+<span class="text-lg font-black text-white">Scout Store</span>
+<p class="text-slate-300 leading-relaxed">The modern trailblazer's destination for official gear and ethical scouting supplies. Every purchase supports world scouting movements.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all" href="#">
+<span class="material-symbols-outlined text-white">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all" href="#">
+<span class="material-symbols-outlined text-white">campaign</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-[#caf15e]">Customer Support</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-300 hover:text-white hover:underline decoration-[#caf15e] underline-offset-4 transition-all" href="#">Shipping Info</a></li>
+<li><a class="text-slate-300 hover:text-white hover:underline decoration-[#caf15e] underline-offset-4 transition-all" href="#">Returns &amp; Exchanges</a></li>
+<li><a class="text-slate-300 hover:text-white hover:underline decoration-[#caf15e] underline-offset-4 transition-all" href="#">Contact Us</a></li>
+<li><a class="text-slate-300 hover:text-white hover:underline decoration-[#caf15e] underline-offset-4 transition-all" href="#">Order Tracking</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-[#caf15e]">Our Mission</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-300 hover:text-white hover:underline decoration-[#caf15e] underline-offset-4 transition-all" href="#">Official Scout Org</a></li>
+<li><a class="text-slate-300 hover:text-white hover:underline decoration-[#caf15e] underline-offset-4 transition-all" href="#">Impact Report</a></li>
+<li><a class="text-slate-300 hover:text-white hover:underline decoration-[#caf15e] underline-offset-4 transition-all" href="#">Sustainability</a></li>
+<li><a class="text-slate-300 hover:text-white hover:underline decoration-[#caf15e] underline-offset-4 transition-all" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-[#caf15e]">Subscribe</h4>
+<p class="text-slate-300 mb-4">Join our newsletter for exclusive gear drops and scout updates.</p>
+<div class="flex flex-col gap-2">
+<input class="bg-white/10 border-none rounded-lg p-3 text-white placeholder:text-slate-400 focus:ring-2 focus:ring-[#caf15e]" placeholder="Enter your email" type="email"/>
+<button class="bg-[#caf15e] text-[#161f00] font-bold py-3 rounded-lg hover:scale-105 active:opacity-90 transition-all">Join The Trail</button>
+</div>
+</div>
+</div>
+<div class="border-t border-white/10 max-w-7xl mx-auto py-6 px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-slate-400 text-xs">© 2024 Scout Store. The Modern Trailblazer.</span>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-white text-xs" href="#">Terms of Service</a>
+<a class="text-slate-400 hover:text-white text-xs" href="#">Privacy Cookie Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

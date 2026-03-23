@@ -1,0 +1,34 @@
+﻿
+> alf-scout@0.1.0 build
+> next build
+
+  ظû▓ Next.js 15.0.0
+
+   Creating an optimized production build ...
+node.exe :  ظذ» 
+page.tsx doesn't 
+have a root layout. 
+To fix this error, 
+make sure every 
+page has a root 
+layout.
+At line:1 char:1
++ & "C:\Program File
+s\nodejs/node.exe" 
+"C:\Program Files\no
+dejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~
+    + CategoryInfo  
+            : NotS  
+  pecified: ( ظذ»   
+  page.tsx d...     
+a root layout.:    
+String) [], Rem    
+oteException
+    + FullyQualifie 
+   dErrorId : Nati  
+  veCommandError
+ 

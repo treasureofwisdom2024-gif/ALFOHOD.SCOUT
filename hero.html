@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f1f1f1",
+              "on-primary-container": "#d1a0ff",
+              "primary-fixed": "#f0dbff",
+              "on-secondary-container": "#00566d",
+              "error-container": "#ffdad6",
+              "on-tertiary": "#ffffff",
+              "outline-variant": "#cec3d3",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#caf15e",
+              "background": "#f9f9f9",
+              "surface-container-high": "#e8e8e8",
+              "on-secondary-fixed-variant": "#004d62",
+              "on-error-container": "#93000a",
+              "on-background": "#1a1c1c",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#006782",
+              "tertiary-container": "#3b4d00",
+              "surface-container-highest": "#e2e2e2",
+              "surface": "#f9f9f9",
+              "on-primary-fixed-variant": "#622599",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#ddb7ff",
+              "on-error": "#ffffff",
+              "surface-container": "#eeeeee",
+              "on-surface-variant": "#4c4451",
+              "on-tertiary-container": "#9dc233",
+              "surface-container-low": "#f3f3f3",
+              "primary-fixed-dim": "#ddb7ff",
+              "secondary-container": "#3dd0ff",
+              "primary": "#490080",
+              "secondary-fixed-dim": "#5dd4ff",
+              "tertiary-fixed-dim": "#aed444",
+              "on-secondary-fixed": "#001f29",
+              "surface-dim": "#dadada",
+              "surface-variant": "#e2e2e2",
+              "inverse-surface": "#2f3131",
+              "tertiary": "#283500",
+              "surface-bright": "#f9f9f9",
+              "outline": "#7d7483",
+              "error": "#ba1a1a",
+              "secondary-fixed": "#baeaff",
+              "surface-tint": "#7b41b3",
+              "on-tertiary-fixed": "#161f00",
+              "primary-container": "#622599",
+              "on-surface": "#1a1c1c",
+              "on-primary-fixed": "#2c0050",
+              "on-tertiary-fixed-variant": "#3b4d00"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #490080 0%, #622599 100%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background antialiased">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/60 dark:bg-slate-900/60 glass-nav shadow-sm shadow-purple-900/5">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black tracking-tighter text-purple-800 dark:text-purple-300 font-headline">
+                World Scouting
+            </div>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-purple-700 dark:text-purple-300 font-bold border-b-2 border-purple-600 font-inter text-sm transition-colors" href="#">Who we are</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-inter text-sm hover:text-purple-500 transition-colors" href="#">What we do</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-inter text-sm hover:text-purple-500 transition-colors" href="#">Get involved</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-inter text-sm hover:text-purple-500 transition-colors" href="#">News</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-inter text-sm hover:text-purple-500 transition-colors" href="#">Impact</a>
+</div>
+<!-- Search & Actions -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="hidden lg:block px-5 py-2 text-sm font-semibold text-primary hover:text-primary-container transition-all">Donate</button>
+<button class="px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm shadow-lg shadow-primary/20 hover:scale-95 transition-transform">Join Now</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 hero-gradient opacity-90 mix-blend-multiply"></div>
+<img alt="Diverse youth scouts" class="w-full h-full object-cover" data-alt="Group of diverse smiling youth scouts hiking together in nature" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZaVoc2yFpUiirZpk9XDkzerpNdWJejFU9SPt3voWSlUQXXB56s4AY-TLcrACvACCWUHYCzoT8jLh_SemuaMV_OBZYEcBIXWCHyRfkJ19v0zRC1JhaImNLOPsN77R9SP-pmvHK1qY56rAd0HID0OKjrLGnED4I4JiECoEfFNnJXu4igyg-2f-KT6kWIQku-nmBgwlRyuSyfY71ErM3mOmKOYyjH_HcSJXt2PscrfcCQVyTETPZ1y6s6cUraXKFeINGzxcgaFcn-do"/>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+<div class="text-white space-y-8">
+<span class="inline-block px-4 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold tracking-widest uppercase">Global Movement</span>
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tight leading-[1.1]">
+                    Creating transformative learning experiences.
+                </h1>
+<p class="text-xl md:text-2xl text-white/80 font-light max-w-xl">
+                    For young people, everywhere. Building a better world, one scout at a time.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="px-8 py-4 bg-white text-primary rounded-xl font-bold text-lg hover:bg-surface-container-low transition-all shadow-2xl">Start Your Journey</button>
+<button class="px-8 py-4 border-2 border-white/30 text-white rounded-xl font-bold text-lg backdrop-blur-md hover:bg-white/10 transition-all">Watch Our Story</button>
+</div>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/50 animate-bounce">
+<span class="material-symbols-outlined text-4xl">expand_more</span>
+</div>
+</section>
+<!-- Impact Statistics - Bento Style -->
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-primary-container p-12 rounded-xl flex flex-col justify-between text-on-primary-container min-h-[320px]">
+<h2 class="text-4xl md:text-5xl font-headline font-black leading-tight">60 Million+ Scouts<br/>Worldwide.</h2>
+<p class="text-xl text-on-primary-container/80 max-w-md">Across 174 National Scout Organizations, we are the world's leading educational youth movement.</p>
+</div>
+<div class="bg-secondary p-12 rounded-xl text-white flex flex-col justify-center text-center">
+<div class="text-6xl font-black mb-2">174</div>
+<div class="text-sm font-bold uppercase tracking-widest opacity-80">Countries &amp; Territories</div>
+</div>
+<div class="bg-surface-container-low p-12 rounded-xl text-on-surface flex flex-col justify-center text-center">
+<div class="text-6xl font-black text-primary mb-2">2B+</div>
+<div class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Community Service Hours</div>
+</div>
+<div class="md:col-span-2 bg-tertiary-fixed p-12 rounded-xl text-on-tertiary-fixed flex items-center gap-8">
+<div class="flex-1">
+<h3 class="text-3xl font-headline font-bold mb-2">United for SDGs</h3>
+<p class="font-medium opacity-80">Contributing to the world's largest youth-led contribution to the Sustainable Development Goals.</p>
+</div>
+<span class="material-symbols-outlined text-6xl opacity-30">public</span>
+</div>
+</div>
+</section>
+<!-- What We Do - Asymmetric Layout -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+<div class="max-w-2xl">
+<h2 class="text-4xl md:text-6xl font-headline font-extrabold text-primary tracking-tight mb-6">Empowering the next generation.</h2>
+<p class="text-lg text-on-surface-variant leading-relaxed">Through non-formal education, we provide unique opportunities for young people to develop skills, build confidence, and take leadership.</p>
+</div>
+<a class="text-primary font-bold flex items-center gap-2 group mb-2" href="#">
+                    Discover our methods
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div class="relative rounded-2xl overflow-hidden group aspect-[4/3]">
+<img alt="Transformative experiences" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Young people laughing while working on a community garden project" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkGJHzPuaZuRSKthdQ-8A-eKwAnJrauBB1PnYcowR0t1HqdLl11Ch1aNDZGFVIL9H-XpZWe7aWD6-jQ4JyrkIhbS6jPdOCamUgX9-6CldKqrqGYdQhC8-CylRtJLGeXFWTmZICF_ZTNqvNOMz9VZnuiIuRV36ynftfiuim2KskGyYU5S7i6c7vuVDin6CicrtHvDm4lcQwxrccddUPYRCl7Elk1oxFkNN3YB4ZV4HGaem_tuJdN4rTHhIxgdRBxstygmOM_JCuSKs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10 text-white">
+<h3 class="text-3xl font-bold mb-4">Transformative Experiences</h3>
+<p class="text-white/80">From outdoor adventure to international jamborees that change lives forever.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-12">
+<div class="flex gap-6 items-start">
+<div class="w-16 h-16 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<div>
+<h4 class="text-xl font-bold text-on-surface mb-2">Empowering Leaders</h4>
+<p class="text-on-surface-variant">We train young people with the leadership skills needed to navigate the challenges of the 21st century.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="w-16 h-16 rounded-xl bg-tertiary-fixed/20 flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-3xl">diversity_3</span>
+</div>
+<div>
+<h4 class="text-xl font-bold text-on-surface mb-2">Global Community</h4>
+<p class="text-on-surface-variant">A safe and inclusive environment where diversity is celebrated and friendships span across borders.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="w-16 h-16 rounded-xl bg-primary-fixed/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-3xl">volunteer_activism</span>
+</div>
+<div>
+<h4 class="text-xl font-bold text-on-surface mb-2">Civic Engagement</h4>
+<p class="text-on-surface-variant">Developing active citizens who take action to solve local issues and global challenges.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Latest News - Grid -->
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="flex justify-between items-center mb-12">
+<h2 class="text-4xl font-headline font-extrabold">Latest News</h2>
+<button class="px-6 py-2 border border-outline-variant rounded-full text-sm font-bold hover:bg-surface-container-high transition-colors">See All News</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- News Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-purple-950/5 transition-all">
+<div class="aspect-video relative">
+<img alt="Scouts news" class="w-full h-full object-cover" data-alt="Large outdoor gathering of scouts with colorful flags" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSQsiaR34IHR5h6FQT3rkJk_w5yrS0yaCjNJfKCdcObZAPnds6E5dJ6Fp2dtoenP2jeBFj_aVOCAwu_ULAF24iMPD7eLzNUzzu78XmyMzTMjNCDZtu4Pdm3Z4v2Gzkg0XdJMWXV1UBFCDblwiuqK_oULYSe2mpxn-XqFe6EeRa-Who8mhmtcz47o-bM0g1tZQAy9lIGXAk9CNrfWkWl0DZOvWcXzxpIMGCSTQOfYijEu2KABuFk0gHHe8IPMswcZKMOwoyH-MMCOk"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-white/90 glass-nav rounded text-[10px] font-bold uppercase tracking-widest text-primary">Global News</span>
+</div>
+</div>
+<div class="p-6">
+<span class="text-xs text-on-surface-variant font-medium">May 12, 2024</span>
+<h3 class="text-xl font-bold mt-2 mb-4 leading-snug group-hover:text-primary transition-colors">World Scout Jamboree 2024: A Journey to the Future</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Thousands of young scouts gather to share their cultures and dream of a sustainable future.</p>
+</div>
+</div>
+<!-- News Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-purple-950/5 transition-all">
+<div class="aspect-video relative">
+<img alt="Scouts innovation" class="w-full h-full object-cover" data-alt="Scout working with digital technology in an outdoor setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi_kn_py4qT_3s4D1R0N_Nv6Kq1Nbu1z4Q5oudsXTe-t_FfUa0Xb31d_YP1eSt3lULcnH25ENPphAiU4cWueUqCy1u1brloflXTs0oSREVuUIR8gJdYuGn_790AfZiSI2F2REiw4x7_ohPr3t_TYhB_ZOU8xX85-Ul5e2EH8q5Ak75tv_fiYHImVJmB21lWwsiDjs3hsYh2XulWwUxDXEyLNZ97TklhpVlHNIpLyOW0i5rdoREaiU4XoKw73VvaweFflKDKD_NlTE"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-white/90 glass-nav rounded text-[10px] font-bold uppercase tracking-widest text-primary">Education</span>
+</div>
+</div>
+<div class="p-6">
+<span class="text-xs text-on-surface-variant font-medium">May 08, 2024</span>
+<h3 class="text-xl font-bold mt-2 mb-4 leading-snug">New Digital Literacy Badges Launched for Global Scout Network</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Equipping scouts with the tools to navigate the digital world safely and responsibly.</p>
+</div>
+</div>
+<!-- News Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-purple-950/5 transition-all">
+<div class="aspect-video relative">
+<img alt="Community project" class="w-full h-full object-cover" data-alt="Scouts planting trees in a local park area" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzQQDMlBGZnetde92VMDiIibD6A2jOTbucRfM582Y04QkhAk2738R-UK6-Z_4IWu-P61GjnxmIXGzKMyukv-LKItif7BxpnnwModYMx3CgacJBhknruVPykDxGeFXCYJ-9cc36_FqXk0GKGDDyGa4ptxv923We2jiPNytpUC-Ljs2x1EKiXl91Us98B1F3xJUhdT6hvoBUyf59Av5X1ssSscr1q4UmKpuLJW0MU4elD9Rhn_EBSoPEdG8zXcMSvsQHtr2OXK9yHfE"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-white/90 glass-nav rounded text-[10px] font-bold uppercase tracking-widest text-primary">Impact</span>
+</div>
+</div>
+<div class="p-6">
+<span class="text-xs text-on-surface-variant font-medium">April 29, 2024</span>
+<h3 class="text-xl font-bold mt-2 mb-4 leading-snug">Scouts Reach Milestone in Global Reforestation Initiative</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Celebrating over 10 million trees planted by scout groups across five continents.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Where We Work - Map Section -->
+<section class="py-24 bg-surface text-on-surface border-t border-surface-container">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-headline font-extrabold mb-4">Where We Work</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Explore our global presence and connect with Scouting organizations in your region.</p>
+</div>
+<div class="grid lg:grid-cols-5 gap-8">
+<div class="lg:col-span-3 bg-surface-container rounded-2xl overflow-hidden h-[400px] relative">
+<img alt="World Map Scouting" class="w-full h-full object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-1000" data-alt="Abstract stylized world map showing global scout regions" data-location="Global Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE13tA3F-dCUSwW0HXs2Gsdn_Cm7O7IRKAZpYgt7uMp_VXaON_muLDAjkeH2qQcy0e2EmYMbEJ-r4_RNhyASpbNKFb7MVLIV7PC4LZE9mE-8cQAwBs0AZzuRCOCTdELMlCiMJoxNiCgiHh_kFxenmNwMuEPuk5ujgKQfDWpKIRYWm-0uGUoHRsTrrtQQxqOFVopEXza2SD2Hc_L_805lB1Zii1ceWH8lbVDvh-COWA52lazMtywSPVFcFdM_rOe2QJv0CwF4tCxOo"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="bg-white/90 p-4 rounded-xl shadow-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">map</span>
+<span class="font-bold text-sm">Interactive Map Coming Soon</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2 grid grid-cols-1 gap-4">
+<a class="p-6 bg-surface-container-low rounded-xl hover:bg-primary-fixed transition-all group flex justify-between items-center" href="#">
+<span class="font-bold text-lg">Africa</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="p-6 bg-surface-container-low rounded-xl hover:bg-secondary-fixed transition-all group flex justify-between items-center" href="#">
+<span class="font-bold text-lg">Arab Region</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="p-6 bg-surface-container-low rounded-xl hover:bg-tertiary-fixed transition-all group flex justify-between items-center" href="#">
+<span class="font-bold text-lg">Asia-Pacific</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="p-6 bg-surface-container-low rounded-xl hover:bg-primary-fixed transition-all group flex justify-between items-center" href="#">
+<span class="font-bold text-lg">Eurasia</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="p-6 bg-surface-container-low rounded-xl hover:bg-secondary-fixed transition-all group flex justify-between items-center" href="#">
+<span class="font-bold text-lg">Europe</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="p-6 bg-surface-container-low rounded-xl hover:bg-tertiary-fixed transition-all group flex justify-between items-center" href="#">
+<span class="font-bold text-lg">Interamerica</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Social CTA -->
+<section class="py-20 bg-primary overflow-hidden relative">
+<div class="max-w-7xl mx-auto px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-12 text-white">
+<div class="text-center md:text-left">
+<h2 class="text-3xl md:text-4xl font-headline font-bold mb-4">Stay Connected</h2>
+<p class="text-white/70 max-w-md">Join the conversation and see the impact of scouting around the globe in real-time.</p>
+</div>
+<div class="flex gap-4">
+<a class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all" href="#">
+<span class="material-symbols-outlined">social_leaderboard</span>
+</a>
+<a class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all" href="#">
+<span class="material-symbols-outlined">camera</span>
+</a>
+<a class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+<a class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all" href="#">
+<span class="material-symbols-outlined">smart_display</span>
+</a>
+</div>
+</div>
+<div class="absolute -right-20 -top-20 w-80 h-80 bg-primary-container rounded-full blur-[100px] opacity-20"></div>
+</section>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full pt-16 pb-8 border-t border-slate-100 dark:border-slate-900">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<div class="text-lg font-bold text-purple-900 dark:text-purple-100 mb-6">World Scouting</div>
+<p class="text-slate-500 dark:text-slate-500 text-sm leading-relaxed mb-6">
+                    The World Organization of the Scout Movement (WOSM) is a non-political, global organization with 174 National Scout Organizations.
+                </p>
+<div class="flex flex-col gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Newsletter</span>
+<div class="flex gap-2">
+<input class="bg-white border-none rounded px-3 py-2 text-xs w-full focus:ring-2 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white px-4 py-2 rounded text-xs font-bold">Join</button>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-inter text-xs tracking-wide uppercase font-semibold text-purple-700 dark:text-purple-400 mb-6">Organization</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Governance</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Partnerships</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Global Support Center</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Brand Center</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-inter text-xs tracking-wide uppercase font-semibold text-purple-700 dark:text-purple-400 mb-6">Resources</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Scout Methods</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Safe from Harm</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Sustainable Development</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Toolkits</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-inter text-xs tracking-wide uppercase font-semibold text-purple-700 dark:text-purple-400 mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Terms of Service</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Contact Us</a></li>
+<li><a class="text-slate-500 dark:text-slate-500 text-xs hover:text-purple-400 transition-all" href="#">Child Safety</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-12 mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-inter text-xs tracking-wide text-slate-500 uppercase font-semibold">© 2024 World Organization of the Scout Movement. All Rights Reserved.</p>
+<div class="flex items-center gap-6">
+<img alt="WOSM Logo" class="h-8 opacity-40 grayscale" data-alt="Small monochromatic scout movement logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0ZLKoaEXPzvV7ptgdg6wm6t4WreEopknzBRT1p9ijTI2lm-kvVdGCEhg1F-Ki88hkk2bg0C7YshDX_rxOosz7XhQV702ZWsR8ixj8zbILCCTJNhS8-yU0fGAUpd7mi32jbgtSNcNriNaTdepvGgBhZOmqbsjoVPh2x4UiddlTivHTora9oPlrcNifDvu8HnQrjy88RV5PhNMqN_kJhnPmJie_zbB83XMPANgAm-Wva5UQ8VDZTAda_ykU8e4buvoYYZL59ou1I9c"/>
+</div>
+</div>
+</footer>
+</body></html>

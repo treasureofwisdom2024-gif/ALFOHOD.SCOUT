@@ -1,0 +1,16 @@
+{
+  "Index": {
+    "title": "مجموعة الفهود الكشفية",
+    "description": "مغامرة، مهارة، وقيادة لبناء مستقبل أفضل.",
+    "welcome": "استكشف برامجنا"
+  },
+  "Navigation": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "programs": "برامجنا",
+    "contact": "اتصل بنا",
+    "store": "متجر الكشافة",
+    "resources": "المكتبة والمصادر",
+    "switch_language": "English"
+  }
+}
