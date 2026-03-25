@@ -1,59 +1,140 @@
-import {getTranslations, setRequestLocale} from 'next-intl/server';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import {Button} from '@/components/ui/button';
-import { getStoreItems } from '@/sanity/queries';
+"use client";
 
-type Props = {
-  params: Promise<{locale: string}>;
-};
+import { useTranslations } from "next-intl";
+import { ShoppingCart, Tag, Star, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
 
-export default async function StorePage({params}: Props) {
-  const {locale} = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations({locale, namespace: 'Navigation'});
-  const products = await getStoreItems();
+export default function StorePage() {
+  const t = useTranslations("Navigation");
+
+  const products = [
+    {
+      id: 1,
+      name: "Official Scout Uniform",
+      category: "Apparel",
+      price: 45.0,
+      image: "👕", // سنضع أيقونات مؤقتاً أو روابط صور لاحقاً
+      rating: 5,
+    },
+    {
+      id: 2,
+      name: "Camping Tent (2 Persons)",
+      category: "Gear",
+      price: 120.0,
+      image: "⛺",
+      rating: 4,
+    },
+    {
+      id: 3,
+      name: "Scout Leather Belt",
+      category: "Accessories",
+      price: 15.0,
+      image: "🎗️",
+      rating: 5,
+    },
+    {
+      id: 4,
+      name: "Stainless Steel Canteen",
+      category: "Gear",
+      price: 22.0,
+      image: "🍶",
+      rating: 4,
+    },
+  ];
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-      <main className="flex-1 py-16">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4 text-start rtl:text-right">
-            <div>
-              <h1 className="text-4xl font-bold text-primary">{t('store')}</h1>
-              <p className="text-muted-foreground mt-2 text-lg">Official gear for world-class scouts.</p>
-            </div>
+    <div className="min-h-screen bg-white pt-32 pb-20 dark:bg-slate-950">
+      <div className="container mx-auto px-6">
+        {/* Title Section */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="text-left">
+            <h1 className="text-4xl font-black text-slate-900 dark:text-white uppercase mb-2">
+              Scout Store
+            </h1>
+            <p className="text-slate-500">
+              Get your professional scouting gear today.
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 rtl:text-right">
-            {products.length > 0 ? products.map((p: any) => (
-              <div key={p._id} className="group cursor-pointer">
-                <div className="aspect-[3/4] bg-muted rounded-3xl mb-4 overflow-hidden relative">
-                   {p.imageUrl ? (
-                     <img src={p.imageUrl} alt={p.name[locale] || p.name.en} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                   ) : (
-                     <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/30 font-bold text-4xl">
-                       {(p.name[locale] || p.name.en)[0]}
-                     </div>
-                   )}
-                   {p.category && (
-                     <div className="absolute top-4 right-4 bg-accent text-black text-xs font-bold px-3 py-1 rounded-full uppercase">
-                       {p.category}
-                     </div>
-                   )}
-                </div>
-                <h3 className="font-bold text-xl group-hover:text-primary transition-colors">{p.name[locale] || p.name.en}</h3>
-                <p className="text-lg font-medium mt-1">${p.price ? (p.price[locale] || p.price.en) : '0.00'}</p>
-                <Button variant="outline" className="w-full mt-4 rounded-full">Add to Cart</Button>
-              </div>
-            )) : (
-              <p className="text-muted-foreground col-span-full">No products available in the store yet.</p>
-            )}
+          <div className="flex gap-2">
+            <span className="px-4 py-2 bg-slate-100 rounded-full text-xs font-bold text-slate-600 cursor-pointer hover:bg-[#612d87] hover:text-white transition-all">
+              All
+            </span>
+            <span className="px-4 py-2 bg-slate-100 rounded-full text-xs font-bold text-slate-600 cursor-pointer hover:bg-[#612d87] hover:text-white transition-all">
+              Gear
+            </span>
+            <span className="px-4 py-2 bg-slate-100 rounded-full text-xs font-bold text-slate-600 cursor-pointer hover:bg-[#612d87] hover:text-white transition-all">
+              Uniform
+            </span>
           </div>
         </div>
-      </main>
-      <Footer />
+
+        {/* Products Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {products.map((product) => (
+            <div
+              key={product.id}
+              className="group relative bg-slate-50 dark:bg-slate-900 rounded-[2.5rem] p-4 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 border border-transparent hover:border-slate-100"
+            >
+              {/* Product Visual */}
+              <div className="aspect-square bg-white dark:bg-slate-800 rounded-[2rem] flex items-center justify-center text-6xl shadow-inner group-hover:scale-95 transition-transform duration-500">
+                {product.image}
+              </div>
+
+              {/* Details */}
+              <div className="mt-6 px-2 pb-2 text-left">
+                <div className="flex justify-between items-center mb-1">
+                  <span className="text-[10px] font-black uppercase text-[#612d87] tracking-tighter">
+                    {product.category}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <Star
+                      size={10}
+                      className="fill-yellow-400 text-yellow-400"
+                    />
+                    <span className="text-[10px] font-bold">
+                      {product.rating}.0
+                    </span>
+                  </div>
+                </div>
+
+                <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4 truncate italic">
+                  {product.name}
+                </h3>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-xl font-black text-slate-900 dark:text-white">
+                    ${product.price.toFixed(2)}
+                  </span>
+                  <Button
+                    size="icon"
+                    className="rounded-2xl bg-[#ffcc00] hover:bg-[#612d87] hover:text-white text-[#612d87] transition-all duration-300"
+                  >
+                    <ShoppingCart size={20} />
+                  </Button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Banner */}
+        <div className="mt-20 p-10 bg-[#612d87] rounded-[3rem] text-white flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative">
+          <div className="relative z-10 text-left">
+            <h2 className="text-3xl font-black mb-2">
+              Special Group Discount!
+            </h2>
+            <p className="opacity-80">
+              Get 20% off for all group orders over 10 items.
+            </p>
+          </div>
+          <Button className="relative z-10 bg-white text-[#612d87] hover:bg-[#ffcc00] rounded-2xl px-8 py-6 font-black text-lg gap-3 transition-all">
+            Contact for Bulk <ArrowRight size={20} />
+          </Button>
+          {/* Decorative Circle */}
+          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        </div>
+      </div>
     </div>
   );
 }

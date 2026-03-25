@@ -1,0 +1,1 @@
+$path = "src/components/IntroTemplate.tsx" # ÇáßæÏ ÇáĞí ÃÑÓáÊå ÃäÊ ÓíæÖÚ åäÇ Set-Content -Path $path -Value @" $(Get-Clipboard)  "@ # ãáÇÍÙÉ: ÊÃßÏ ãä äÓÎ ÇáßæÏ ŞÈá ÊÔÛíá ÇáÃãÑ¡ Ãæ ÇÓÊÈÏá $(Get-Clipboard) ÈÇáßæÏ ãÈÇÔÑÉ. 

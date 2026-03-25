@@ -1,50 +1,88 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
+﻿'use client';
+import React from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
-import { Link } from '@/i18n/routing';
-
-export default function Footer() {
-  const t = useTranslations('Navigation');
-  
+import { Facebook, Instagram, Twitter, Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
+const Footer = () => {
   return (
-    <footer className="w-full pt-16 pb-8 bg-slate-50 border-t border-slate-200 dark:bg-slate-950 dark:border-slate-800">
-      <div className="container max-w-7xl mx-auto px-4 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
-          <div className="md:col-span-1 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="relative w-8 h-8 rounded-full overflow-hidden">
-                <Image src="/images/logo.png" alt="WOSM Logo" fill sizes="32px" className="object-cover opacity-90" />
-              </div>
-              <h3 className="text-lg font-bold text-[#622599] dark:text-[#a855f7] tracking-tight">ALFOHOD.SCOUT</h3>
-            </div>
-            <p className="text-sm text-slate-500 leading-relaxed">
-              Empowering the next generation through scouting and adventure.
+    <footer className="bg-white border-t border-gray-100 pt-16 pb-8" dir="rtl">
+      <div className="max-w-[1170px] mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          {/* العمود الأول: البراند */}
+          <div className="space-y-6">
+            <Link href="/" className="text-2xl font-black text-dark uppercase tracking-tighter">
+              AL<span className="text-blue">FOHOD</span>
+            </Link>
+            <p className="text-gray-500 text-sm leading-relaxed">
+              متجر الفهد وجهتك الأولى للحصول على أرقى المنتجات بأعلى جودة. نحن نجمع بين الفخامة وسرعة التوصيل.
             </p>
+            <div className="flex gap-4">
+              <Link href="#" className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-blue hover:text-white transition-all">
+                <Facebook size={18} />
+              </Link>
+              <Link href="#" className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-blue hover:text-white transition-all">
+                <Instagram size={18} />
+              </Link>
+              <Link href="#" className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-blue hover:text-white transition-all">
+                <Twitter size={18} />
+              </Link>
+            </div>
           </div>
-          <div className="md:col-span-1">
-            <h4 className="text-xs font-semibold mb-6 text-[#622599] dark:text-[#a855f7] uppercase tracking-wider">Quick Links</h4>
-            <ul className="space-y-4 text-xs font-medium text-slate-500">
-              <li><Link href="/" className="hover:text-[#622599] dark:hover:text-[#a855f7] transition-all">{t('home')}</Link></li>
-              <li><Link href="/about" className="hover:text-[#622599] dark:hover:text-[#a855f7] transition-all">{t('about')}</Link></li>
-              <li><Link href="/programs" className="hover:text-[#622599] dark:hover:text-[#a855f7] transition-all">{t('programs')}</Link></li>
+          {/* العمود الثاني: روابط سريعة */}
+          <div>
+            <h4 className="font-bold text-dark mb-6 text-lg">روابط تهمك</h4>
+            <ul className="space-y-4 text-gray-500 text-sm">
+              <li><Link href="/shop" className="hover:text-blue transition-colors">متجرنا</Link></li>
+              <li><Link href="/cart" className="hover:text-blue transition-colors">سلة المشتريات</Link></li>
+              <li><Link href="/checkout" className="hover:text-blue transition-colors">إتمام الدفع</Link></li>
+              <li><Link href="/wishlist" className="hover:text-blue transition-colors">قائمة الأمنيات</Link></li>
             </ul>
           </div>
-          <div className="md:col-span-1">
-            <h4 className="text-xs font-semibold mb-6 text-[#622599] dark:text-[#a855f7] uppercase tracking-wider">Follow Us</h4>
-            <div className="flex gap-4">
-              <span className="text-slate-400 hover:text-[#622599] transition-colors cursor-pointer text-sm font-bold">FB</span>
-              <span className="text-slate-400 hover:text-[#622599] transition-colors cursor-pointer text-sm font-bold">TW</span>
-              <span className="text-slate-400 hover:text-[#622599] transition-colors cursor-pointer text-sm font-bold">IG</span>
-            </div>
+          {/* العمود الثالث: الدعم والسياسات */}
+          <div>
+            <h4 className="font-bold text-dark mb-6 text-lg">الدعم الفني</h4>
+            <ul className="space-y-4 text-gray-500 text-sm">
+              <li className="flex items-center gap-2 text-blue font-bold italic">
+                <ShieldCheck size={16} />
+                <span>ارتجاع خلال 7 أيام</span>
+              </li>
+              <li><Link href="#" className="hover:text-blue transition-colors">سياسة الاستبدال</Link></li>
+              <li><Link href="#" className="hover:text-blue transition-colors">الأسئلة الشائعة</Link></li>
+              <li><Link href="#" className="hover:text-blue transition-colors">تتبع طلبك</Link></li>
+            </ul>
+          </div>
+          {/* العمود الرابع: اتصل بنا */}
+          <div>
+            <h4 className="font-bold text-dark mb-6 text-lg">تواصل معنا</h4>
+            <ul className="space-y-4 text-gray-500 text-sm">
+              <li className="flex items-center gap-3">
+                <MapPin size={18} className="text-blue" />
+                <span>الإسكندرية، مصر</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone size={18} className="text-blue" />
+                <span>+20 123 456 789</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail size={18} className="text-blue" />
+                <span>support@alfohod.com</span>
+              </li>
+            </ul>
           </div>
         </div>
-        <div className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-[10px] tracking-wide uppercase font-semibold text-slate-500 dark:text-slate-500">
-            &copy; {new Date().getFullYear()} ALFOHOD.SCOUT. All rights reserved.
+        {/* الجزء السفلي: الحقوق وطرق الدفع */}
+        <div className="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-gray-400 text-xs">
+            © 2026 جميع الحقوق محفوظة لمتجر الفهد. صُنع بكل فخر.
+          </p>
+          <div className="flex items-center gap-4 grayscale opacity-50">
+             <Image src="/images/icons/visa.svg" alt="Visa" width={40} height={25} />
+             <Image src="/images/icons/mastercard.svg" alt="Mastercard" width={40} height={25} />
+             <Image src="/images/icons/cash.svg" alt="Cash on delivery" width={40} height={25} />
           </div>
         </div>
       </div>
     </footer>
   );
-}
+};
+export default Footer;

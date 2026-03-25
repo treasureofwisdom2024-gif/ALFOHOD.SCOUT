@@ -1,8 +1,10 @@
-import imageUrlBuilder from '@sanity/image-url';
-import {client} from '../client';
-
-const builder = imageUrlBuilder(client);
-
-export function urlFor(source: any) {
-  return builder.image(source);
-}
+﻿import { createImageUrlBuilder } from "next-sanity";
+import { dataset, projectId } from "../env";
+// استخدام التصدير المسمى لتجنب التحذيرات
+const builder = createImageUrlBuilder({ projectId, dataset });
+export const urlForImage = (source: any) => {
+  if (!source?.asset?._ref) {
+    return null;
+  }
+  return builder.image(source).auto("format").fit("max");
+};

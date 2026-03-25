@@ -1,36 +1,36 @@
-import { defineType, defineField } from 'sanity';
+import { defineType, defineField } from "sanity";
 
 export const menuItem = defineType({
-  name: 'menuItem',
-  title: 'Menu & Prices',
-  type: 'document',
+  name: "menuItem",
+  title: "Menu & Prices",
+  type: "document",
   fields: [
     defineField({
-      name: 'name',
-      title: 'Item Name',
-      type: 'localeString',
+      name: "name",
+      title: "Item Name",
+      type: "localeString",
     }),
     defineField({
-      name: 'price',
-      title: 'Price',
-      type: 'localeString',
+      name: "price",
+      title: "Price",
+      type: "localeString",
     }),
     defineField({
-      name: 'category',
-      title: 'Category',
-      type: 'string',
+      name: "category",
+      title: "Category",
+      type: "string",
       options: {
         list: [
-          { title: 'Training', value: 'training' },
-          { title: 'Events', value: 'events' },
-          { title: 'Equipment', value: 'equipment' },
+          { title: "Training", value: "training" },
+          { title: "Events", value: "events" },
+          { title: "Equipment", value: "equipment" },
         ],
       },
     }),
     defineField({
-      name: 'image',
-      title: 'Image',
-      type: 'image',
+      name: "image",
+      title: "Image",
+      type: "image",
       options: {
         hotspot: true,
       },

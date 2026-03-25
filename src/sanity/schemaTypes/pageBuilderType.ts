@@ -1,0 +1,11 @@
+import { defineArrayMember, defineType } from "sanity";
+
+export const pageBuilderType = defineType({
+  name: "pageBuilder",
+  title: "باني الصفحات",
+  type: "array",
+  of: [
+    defineArrayMember({ type: "hero" }),
+    defineArrayMember({ type: "ctaBlock" }),
+  ],
+});

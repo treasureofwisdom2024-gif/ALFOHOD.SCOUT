@@ -1,16 +1,9 @@
-{
-  "Index": {
-    "title": "ALFOHOD SCOUT GROUP",
-    "description": "Adventure, skills, and leadership for a better future.",
-    "welcome": "Explore Programs"
-  },
-  "Navigation": {
-    "home": "Home",
-    "about": "About Us",
-    "programs": "Programs",
-    "contact": "Contact",
-    "store": "Scout Store",
-    "resources": "Library & Resources",
-    "switch_language": "العربية"
-  }
+"Resources": {
+  "title": "Scout Library",
+  "subtitle": "Download manuals & scout books",
+  "premium": "Premium",
+  "free": "Free",
+  "buy_now": "Buy Now",
+  "download": "Download",
+  "no_data": "No resources available"
 }

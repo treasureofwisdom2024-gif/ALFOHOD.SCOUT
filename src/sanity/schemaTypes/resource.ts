@@ -1,26 +1,26 @@
-import { defineType, defineField } from 'sanity';
+import { defineType, defineField } from "sanity";
 
 export const scoutResource = defineType({
-  name: 'scoutResource',
-  title: 'Scouting Resources',
-  type: 'document',
+  name: "scoutResource",
+  title: "Scouting Resources",
+  type: "document",
   fields: [
     defineField({
-      name: 'title',
-      title: 'Title',
-      type: 'localeString',
+      name: "title",
+      title: "Title",
+      type: "localeString",
     }),
     defineField({
-      name: 'description',
-      title: 'Description',
-      type: 'localeText',
+      name: "description",
+      title: "Description",
+      type: "localeText",
     }),
     defineField({
-      name: 'file',
-      title: 'PDF File',
-      type: 'file',
+      name: "file",
+      title: "PDF File",
+      type: "file",
       options: {
-        accept: '.pdf',
+        accept: ".pdf",
       },
     }),
   ],

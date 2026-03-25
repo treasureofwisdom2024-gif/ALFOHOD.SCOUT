@@ -1,0 +1,68 @@
+'use client'
+import React, { useState } from "react";
+const InboundLogistics = () => {
+  const [inboundItem, setInboundItem] = useState(null);
+  const [quantity, setQuantity] = useState(0);
+  // œ«·…  ı” œ⁄Ï ⁄‰œ „”Õ »«—ﬂÊœ «·„‰ Ã «·„Ê—œ
+  const onInboundScan = (barcode) => {
+    // «·»ÕÀ ⁄‰ «·„‰ Ã ›Ì ﬁ«⁄œ… «·»Ì«‰«  („Õ«ﬂ«…)
+    const product = { id: barcode, name: "Õ–«¡ ﬂ‘›Ì √”Êœ 42", currentStock: 4 };
+    setInboundItem(product);
+  };
+  const confirmInbound = () => {
+    // Â‰« Ì „  ÕœÌÀ «·„Œ“Ê‰ ›Ì Sanity √Ê Database
+    alert(\ „ ≈÷«›… \ ﬁÿ⁄… ·‹ \ »‰Ã«Õ! ?\);
+    setInboundItem(null);
+    setQuantity(0);
+  };
+  return (
+    <div className="p-8 bg-white rounded-3xl shadow-2xl border-2 border-green" dir="rtl">
+      <h2 className="text-2xl font-black text-dark mb-6 flex items-center gap-3">
+        ?? ‰Ÿ«„  Ê—Ìœ «·»÷«⁄… «·ÃœÌœ
+      </h2>
+      {!inboundItem ? (
+        <div className="text-center p-10 border-4 border-dashed border-gray-100 rounded-2xl">
+          <div className="text-5xl mb-4">??</div>
+          <p className="text-body font-bold text-lg">ÊÃÂ ﬂ«„Ì—« «·»«—ﬂÊœ ‰ÕÊ «·„‰ Ã «·„Ê—œ..</p>
+          <button onClick={() => onInboundScan("SHOE-42-B")} className="mt-4 bg-dark text-white px-6 py-2 rounded-full text-xs">„Õ«ﬂ«… „”Õ ( Ã—»…)</button>
+        </div>
+      ) : (
+        <div className="bg-green/5 p-6 rounded-2xl border border-green/20 animate-in fade-in duration-500">
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <p className="text-xs text-green font-bold uppercase tracking-widest"> „ «· ⁄—› ⁄·Ï «·„‰ Ã:</p>
+              <h3 className="text-xl font-black text-dark">{inboundItem.name}</h3>
+              <p className="text-xs text-body">«·„Œ“Ê‰ «·Õ«·Ì: {inboundItem.currentStock} ﬁÿ⁄…</p>
+            </div>
+            <div className="bg-white p-3 rounded-xl shadow-sm border font-mono text-xs">{inboundItem.id}</div>
+          </div>
+          <div className="space-y-4">
+            <label className="block text-sm font-bold text-dark">«·ﬂ„Ì… «·„Ê—œ… («· Ì Ê’·  «·¬‰):</label>
+            <input 
+              type="number" 
+              value={quantity}
+              onChange={(e) => setQuantity(parseInt(e.target.value))}
+              className="w-full p-4 rounded-xl border-2 border-green text-center text-2xl font-black focus:outline-none"
+              placeholder="0"
+            />
+            <div className="flex gap-4">
+              <button onClick={confirmInbound} className="flex-[2] bg-green text-white py-4 rounded-xl font-bold text-lg hover:bg-dark transition-all shadow-lg"> √ﬂÌœ «·≈÷«›… ··„Œ“‰ ?</button>
+              <button onClick={() => setInboundItem(null)} className="flex-1 bg-gray-200 text-dark py-4 rounded-xl font-bold">≈·€«¡</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* ”Ã· «· Ê—Ìœ«  «·√ŒÌ—… ··„Õ«”» */}
+      <div className="mt-10 border-t pt-6">
+        <h4 className="text-sm font-bold text-gray-400 mb-4 tracking-tighter uppercase">¬Œ— «· Ê—Ìœ«  «· Ì œŒ·  «·”Ì” „:</h4>
+        <div className="space-y-2">
+           <div className="flex justify-between text-xs p-3 bg-gray-50 rounded-lg border">
+              <span className="font-bold">ﬁ„Ì’ »Õ—Ì… (100 ﬁÿ⁄…)</span>
+              <span className="text-gray-400 italic font-mono">2026-03-25 10:30 AM</span>
+           </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+export default InboundLogistics;
